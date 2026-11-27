@@ -1,69 +1,183 @@
-import Image from "next/image";
+
+import Link from "next/link";
+
+const categories = [
+  { name: "Abstract", count: 24 },
+  { name: "Nature", count: 36 },
+  { name: "Minimal", count: 18 },
+  { name: "Dark & Moody", count: 21 },
+];
+
+const featured = [
+  {
+    title: "Midnight Waves",
+    category: "Abstract",
+    price: "$4.99",
+    from: "from-indigo-600",
+    to: "to-purple-900",
+  },
+  {
+    title: "Golden Hour",
+    category: "Nature",
+    price: "$4.99",
+    from: "from-amber-500",
+    to: "to-rose-700",
+  },
+  {
+    title: "Quiet Lines",
+    category: "Minimal",
+    price: "$3.99",
+    from: "from-slate-500",
+    to: "to-slate-800",
+  },
+  {
+    title: "Deep Forest",
+    category: "Nature",
+    price: "$4.99",
+    from: "from-emerald-600",
+    to: "to-teal-900",
+  },
+  {
+    title: "Neon Dusk",
+    category: "Dark & Moody",
+    price: "$5.99",
+    from: "from-fuchsia-600",
+    to: "to-blue-900",
+  },
+  {
+    title: "Soft Sand",
+    category: "Minimal",
+    price: "$3.99",
+    from: "from-orange-300",
+    to: "to-stone-600",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-neutral-950 text-white">
+      {/* Header */}
+      <header className="border-b border-white/10">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+          <Link
+            href="/"
+            className="text-xl font-semibold tracking-wide"
+          >
+            YOUR BRAND
+          </Link>
+
+          <nav className="flex items-center gap-6 text-sm text-neutral-300">
+            <Link href="#featured" className="transition hover:text-white">
+              Collections
+            </Link>
+            <Link href="#categories" className="transition hover:text-white">
+              Categories
+            </Link>
+            <Link href="/login" className="transition hover:text-white">
+              Log in
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        {/* Hero */}
+        <section className="mx-auto max-w-6xl px-6 py-24 text-center">
+          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-neutral-400">
+            Premium Digital Wallpapers
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <h1 className="text-4xl font-semibold leading-tight sm:text-6xl">
+            Give your screen a
+            <br />
+            new look.
+          </h1>
+
+          <p className="mx-auto mt-6 max-w-xl text-neutral-400">
+            High-resolution wallpapers for phone, tablet and desktop.
+            Buy once, download instantly.
+          </p>
+
+          <Link
+            href="#featured"
+            className="mt-10 inline-block rounded-full bg-white px-8 py-3 text-sm font-medium text-black transition hover:bg-neutral-200"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            Browse Collection
+          </Link>
+        </section>
+
+        {/* Categories */}
+        <section
+          id="categories"
+          className="mx-auto max-w-6xl px-6 pb-16"
+        >
+          <h2 className="mb-6 text-2xl font-semibold">
+            Categories
+          </h2>
+
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {categories.map((category) => (
+              <Link
+                key={category.name}
+                href="#featured"
+                className="rounded-xl border border-white/10 bg-white/5 p-5 transition hover:bg-white/10"
+              >
+                <p className="font-medium">{category.name}</p>
+                <p className="mt-1 text-sm text-neutral-400">
+                  {category.count} wallpapers
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Featured Wallpapers */}
+        <section
+          id="featured"
+          className="mx-auto max-w-6xl px-6 pb-24"
+        >
+          <h2 className="mb-6 text-2xl font-semibold">
+            Featured Wallpapers
+          </h2>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((wallpaper) => (
+              <Link
+                key={wallpaper.title}
+                href="#featured"
+                className="group block"
+              >
+                <div
+                  className={`aspect-[4/5] rounded-2xl bg-gradient-to-br ${wallpaper.from} ${wallpaper.to} transition duration-300 group-hover:scale-[1.02]`}
+                />
+
+                <div className="mt-3 flex items-center justify-between">
+                  <div>
+                    <p className="font-medium">
+                      {wallpaper.title}
+                    </p>
+                    <p className="text-sm text-neutral-400">
+                      {wallpaper.category}
+                    </p>
+                  </div>
+
+                  <p className="text-sm text-neutral-300">
+                    {wallpaper.price}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
+
+      {/* Footer */}
+      <footer
+        id="footer"
+        className="border-t border-white/10 py-8 text-center text-sm text-neutral-500"
+      >
+        © 2026 Your Brand. All rights reserved.
+      </footer>
     </div>
   );
 }
